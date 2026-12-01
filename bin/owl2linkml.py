@@ -164,6 +164,7 @@ class Converter:
         self.issues: list[str] = []
         self.used_prefixes: set[str] = set()
         self.imports: list[str] = []  # LinkML imports resolved from owl:imports
+        self.imported_docs: list[dict] = []  # the schemas those imports resolved to, as read
         root_only = mapping["schema"]["root_only"]
         self.reg = Registry(set(root_only["types"]) | set(root_only["classes"]))
         self.class_slots: dict[URIRef, set[str]] = defaultdict(set)
@@ -264,6 +265,7 @@ class Converter:
 
     def adopt(self, doc: dict) -> None:
         """Register an imported schema's elements by URI, so references to them resolve."""
+        self.imported_docs.append(doc)
         prefixes = doc.get("prefixes", {})
 
         def expand(curie: str) -> URIRef:
@@ -515,6 +517,65 @@ class Converter:
         """Whether a class carries slots of its own, which an enum has nowhere to put."""
         return kind in self.slot_owners
 
+    def imported(self, section: str, name: str) -> dict:
+        """Look up a class or slot in the imported schemas by name."""
+        for doc in self.imported_docs:
+            if body := (doc.get(section) or {}).get(name):
+                return body
+        return {}
+
+    def inherited_slot_range(self, cls: URIRef, slot: str) -> list[str]:
+        """The class range that a parent of `cls` already gives `slot`, or [] if none does.
+
+        Only imported slots and imported parent classes are checked (e.g. has_property from
+        SAREF core).
+        """
+        # the slot's range in the import, ignoring Any
+        union = self.m["properties"]["owl:unionOf"]
+        body = self.imported("slots", slot)
+        ranges = [b.get("range") for b in body.get(union) or []] or [body.get("range")]
+        ranges = [r for r in ranges if self.imported("classes", r).get("class_uri") not in
+                  (None, "linkml:Any")]
+        if not ranges:
+            return []
+        # walk up through local parents until reaching imported classes, then check if any of
+        # those (or their ancestors) has the slot
+        seen, stack = set(), [p for p in self.g.objects(cls, RDFS.subClassOf)
+                              if isinstance(p, URIRef)]
+        while stack:
+            parent = stack.pop()
+            found = self.reg.get(parent)
+            if parent in seen or found is None or found.kind != "class":
+                continue
+            seen.add(parent)
+            if not found.imported:
+                stack += [p for p in self.g.objects(parent, RDFS.subClassOf)
+                          if isinstance(p, URIRef)]
+                continue
+            names = [found.name]
+            while names:
+                body = self.imported("classes", name := names.pop())
+                if slot in (body.get("slots") or []) or slot in (body.get("slot_usage") or {}):
+                    return ranges
+                names += ([body["is_a"]] if body.get("is_a") else []) + (body.get("mixins") or [])
+        return []
+
+    def narrows_class_slot(self, kind: URIRef) -> tuple[URIRef, URIRef, list[str]] | None:
+        """Find a class that restricts a slot to `kind`, where a parent class already gives that
+        slot a class range.
+
+        LinkML only allows narrowing a class range to a subclass, so `kind` has to stay a class.
+        """
+        for cls in self.reg.locals("class"):
+            for node in self.g.objects(cls, RDFS.subClassOf):
+                if not isinstance(node, BNode) or (prop := self.g.value(node, OWL.onProperty)) is None:
+                    continue
+                if any(kind in (self.union(f) or [f]) for a in self.fillers
+                       for f in self.g.objects(node, a)):
+                    if ranges := self.inherited_slot_range(cls, self.known_slot(prop)):
+                        return cls, prop, ranges
+        return None
+
     def stays_a_class(self, kind: URIRef, members: set[URIRef]) -> str | None:
         """Why `kind` cannot become the enum: an enum holds no slots, has no subclasses and cannot be inherited from.
         
@@ -532,6 +593,11 @@ class Converter:
         if self.owns_slots(kind):
             return (f"{self.curie(kind)} enumerates {len(members)} individuals but carries slots "
                     f"of its own, so it stays a class; an enum holds permissible values only")
+        if hit := self.narrows_class_slot(kind):
+            cls, prop, ranges = hit
+            return (f"{self.curie(kind)} enumerates {len(members)} individuals but stays a "
+                    f"class: {self.curie(cls)} restricts {self.curie(prop)} (a "
+                    f"{' or '.join(ranges)}) to it, and an enum cannot narrow a class range")
         if self.m["individuals"]["needs_a_range"] and kind not in self.ranged_over():
             return (f"{self.curie(kind)} enumerates {len(members)} individuals but nothing ranges "
                     f"over it, so it stays a class and they stay its instances; closing a class "
@@ -586,8 +652,7 @@ class Converter:
                       f"so the enum names none")
         elif len(kinds) > 1:
             self.note(f"{name}: the pinned individuals span {kinds}, all recorded in see_also")
-        head = {"description": f"The individuals owl:hasValue pins on {owner}, and the range of "
-                               f"the slot they are pinned on."}
+        head = {"description": f"The individuals owl:hasValue pins on {owner}."}
         if kinds:
             head["see_also"] = kinds
         self.reg.add_enum(name, self.build_enum(head, members))
@@ -647,6 +712,10 @@ class Converter:
             values = sorted(str(v) for v in self.g.objects(subject, self.uri(curie)))
             if values:
                 docs[metaslot] = [{key: v} if key else v for v in values]
+        # no rdfs:comment in the source: say so, and point to where the term is defined
+        fallback = self.m["documentation"].get("fallback_description")
+        if fallback and "description" not in docs:
+            docs["description"] = fallback.replace("<IRI>", str(subject))
         return docs
 
     def inheritance(self, parents: list[str], section: str, curie: str) -> dict:
@@ -870,8 +939,8 @@ class Converter:
                      for k, v in self.m["has_value"][self.usage_metaslot()].items()}
             contributions[self.known_slot(prop)].append(usage)
             self.note(f"{self.curie(iri)}.{self.known_slot(prop)}: {len(members)} owl:hasValue "
-                      f"axioms became {enum}, read as the closed set of permitted values; "
-                      f"the axiom itself permits others, see `has_value` in the mapping table")
+                      f"axioms listed in the enum {enum}; see `has_value` in the mapping table "
+                      f"for how the slot is constrained")
         if self.class_slots[iri]:
             cls[self.m["classes"]["rdfs:domain"]] = sorted(self.class_slots[iri])
         # every restriction on a slot is resolved together, so the widest can be found

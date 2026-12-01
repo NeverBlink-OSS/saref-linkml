@@ -38,8 +38,7 @@ imports:
 - ./saref-core
 enums:
   AirToAirHeatRecoveryProperty:
-    description: The individuals owl:hasValue pins on AirToAirHeatRecovery, and the range of the slot
-      they are pinned on.
+    description: The individuals owl:hasValue pins on AirToAirHeatRecovery.
     see_also:
     - saref:Property
     permissible_values:
@@ -72,8 +71,7 @@ enums:
         description: Maximum secondary airflow that can be delivered. Usually measured in Pascals (Pa,
           N/m2).
   AudioVisualApplianceProperty:
-    description: The individuals owl:hasValue pins on AudioVisualAppliance, and the range of the slot
-      they are pinned on.
+    description: The individuals owl:hasValue pins on AudioVisualAppliance.
     see_also:
     - saref:Property
     permissible_values:
@@ -83,8 +81,7 @@ enums:
         description: Indicates discrete audio volume levels and corresponding sound power offsets, if
           applicable. Missing values may be interpolated. Measured in watts.
   BoilerProperty:
-    description: The individuals owl:hasValue pins on Boiler, and the range of the slot they are pinned
-      on.
+    description: The individuals owl:hasValue pins on Boiler.
     see_also:
     - saref:Property
     permissible_values:
@@ -129,8 +126,7 @@ enums:
         title: water storage capacity
         description: Water storage capacity. Usually measured in cubic metre (m3).
   ChillerProperty:
-    description: The individuals owl:hasValue pins on Chiller, and the range of the slot they are pinned
-      on.
+    description: The individuals owl:hasValue pins on Chiller.
     see_also:
     - saref:Property
     permissible_values:
@@ -160,8 +156,7 @@ enums:
         title: nominal power consumption
         description: Nominal total power consumption. Usually measured in Watts (W, J/s).
   CoilProperty:
-    description: The individuals owl:hasValue pins on Coil, and the range of the slot they are pinned
-      on.
+    description: The individuals owl:hasValue pins on Coil.
     see_also:
     - saref:Property
     permissible_values:
@@ -196,8 +191,7 @@ enums:
         description: Allowable operation ambient (air, fluid) temperature range. Usually measured in degrees
           Kelvin (K).
   CompressorProperty:
-    description: The individuals owl:hasValue pins on Compressor, and the range of the slot they are pinned
-      on.
+    description: The individuals owl:hasValue pins on Compressor.
     see_also:
     - saref:Property
     permissible_values:
@@ -231,8 +225,7 @@ enums:
         title: minimum part load ratio
         description: Minimum part load ratio as a fraction of nominal capacity.
   CondenserProperty:
-    description: The individuals owl:hasValue pins on Condenser, and the range of the slot they are pinned
-      on.
+    description: The individuals owl:hasValue pins on Condenser.
     see_also:
     - saref:Property
     permissible_values:
@@ -265,8 +258,7 @@ enums:
         description: Nominal overall heat transfer coefficient associated with nominal heat transfer area.
           Usually measured in Watts/m2 Kelvin.
   CooledBeamProperty:
-    description: The individuals owl:hasValue pins on CooledBeam, and the range of the slot they are pinned
-      on.
+    description: The individuals owl:hasValue pins on CooledBeam.
     see_also:
     - saref:Property
     permissible_values:
@@ -340,8 +332,7 @@ enums:
         description: Allowable water circuit working pressure range. Usually measured in Pascals (Pa,
           N/m2).
   CoolingTowerProperty:
-    description: The individuals owl:hasValue pins on CoolingTower, and the range of the slot they are
-      pinned on.
+    description: The individuals owl:hasValue pins on CoolingTower.
     see_also:
     - saref:Property
     permissible_values:
@@ -384,8 +375,7 @@ enums:
         title: water requirement
         description: Make-up water requirement. Usually measured in m3/s.
   DamperProperty:
-    description: The individuals owl:hasValue pins on Damper, and the range of the slot they are pinned
-      on.
+    description: The individuals owl:hasValue pins on Damper.
     see_also:
     - saref:Property
     permissible_values:
@@ -444,8 +434,7 @@ enums:
         title: maximum working pressure
         description: Maximum working pressure. Usually measured in Pascals (Pa, N/m2).
   DuctSilencerProperty:
-    description: The individuals owl:hasValue pins on DuctSilencer, and the range of the slot they are
-      pinned on.
+    description: The individuals owl:hasValue pins on DuctSilencer.
     see_also:
     - saref:Property
     permissible_values:
@@ -489,8 +478,7 @@ enums:
         description: Allowable minimum working pressure (relative to ambient pressure). Usually measured
           in Pascals (Pa, N/m2).
   ElectricFlowStorageDeviceProperty:
-    description: The individuals owl:hasValue pins on ElectricFlowStorageDevice, and the range of the
-      slot they are pinned on.
+    description: The individuals owl:hasValue pins on ElectricFlowStorageDevice.
     see_also:
     - saref:Property
     permissible_values:
@@ -508,8 +496,7 @@ enums:
         description: The maximum and minimum allowed voltage of the supply e.g. boundaries of 380V/440V
           may be applied for a nominal voltage of 400V.
   ElectricGeneratorProperty:
-    description: The individuals owl:hasValue pins on ElectricGenerator, and the range of the slot they
-      are pinned on.
+    description: The individuals owl:hasValue pins on ElectricGenerator.
     see_also:
     - saref:Property
     permissible_values:
@@ -527,8 +514,7 @@ enums:
         description: IEC. Start current factor defines how large the peek starting current will become
           on the engine. StartCurrentFactor is multiplied to NominalCurrent and we get the start current.
   ElectricMotorProperty:
-    description: The individuals owl:hasValue pins on ElectricMotor, and the range of the slot they are
-      pinned on.
+    description: The individuals owl:hasValue pins on ElectricMotor.
     see_also:
     - saref:Property
     permissible_values:
@@ -562,8 +548,7 @@ enums:
           is used in an EX-environment. The time indicates that a protective device should trip before
           this time when the starting current of the motor is slowing through the device.
   EvaporativeCoolerProperty:
-    description: The individuals owl:hasValue pins on EvaporativeCooler, and the range of the slot they
-      are pinned on.
+    description: The individuals owl:hasValue pins on EvaporativeCooler.
     see_also:
     - saref:Property
     permissible_values:
@@ -586,8 +571,7 @@ enums:
         title: water requirement
         description: Make-up water requirement. Usually measured in m3/s.
   EvaporatorProperty:
-    description: The individuals owl:hasValue pins on Evaporator, and the range of the slot they are pinned
-      on.
+    description: The individuals owl:hasValue pins on Evaporator.
     see_also:
     - saref:Property
     permissible_values:
@@ -620,7 +604,7 @@ enums:
         description: Nominal overall heat transfer coefficient associated with nominal heat transfer area.
           Usually measured in Watts/m2 Kelvin.
   FanProperty:
-    description: The individuals owl:hasValue pins on Fan, and the range of the slot they are pinned on.
+    description: The individuals owl:hasValue pins on Fan.
     see_also:
     - saref:Property
     permissible_values:
@@ -661,8 +645,7 @@ enums:
         description: Time of operation at maximum operational ambient air temperature. Measured in seconds
           (s) or days (d) or other units of time.
   FilterProperty:
-    description: The individuals owl:hasValue pins on Filter, and the range of the slot they are pinned
-      on.
+    description: The individuals owl:hasValue pins on Filter.
     see_also:
     - saref:Property
     permissible_values:
@@ -726,8 +709,7 @@ enums:
         title: weight
         description: The weight of the device. Usually measured in kilograms (kg) or grams (g).
   HumidifierProperty:
-    description: The individuals owl:hasValue pins on Humidifier, and the range of the slot they are pinned
-      on.
+    description: The individuals owl:hasValue pins on Humidifier.
     see_also:
     - saref:Property
     permissible_values:
@@ -748,8 +730,7 @@ enums:
         title: weight
         description: The weight of the device. Usually measured in kilograms (kg) or grams (g).
   InterceptorProperty:
-    description: The individuals owl:hasValue pins on Interceptor, and the range of the slot they are
-      pinned on.
+    description: The individuals owl:hasValue pins on Interceptor.
     see_also:
     - saref:Property
     permissible_values:
@@ -792,8 +773,7 @@ enums:
         title: ventilating pipe size
         description: Size of the ventilating pipe(s). Usually measured in millimeters (mm).
   LampProperty:
-    description: The individuals owl:hasValue pins on Lamp, and the range of the slot they are pinned
-      on.
+    description: The individuals owl:hasValue pins on Lamp.
     see_also:
     - saref:Property
     permissible_values:
@@ -840,8 +820,7 @@ enums:
           range of colours varies from violet to indigo, blue, green, yellow, orange, and red. These colours
           form a continuous spectrum, in which the various spectral sectors merge into each other.
   ProtectiveDeviceTrippingUnitProperty:
-    description: The individuals owl:hasValue pins on ProtectiveDeviceTrippingUnit, and the range of the
-      slot they are pinned on.
+    description: The individuals owl:hasValue pins on ProtectiveDeviceTrippingUnit.
     see_also:
     - saref:Property
     permissible_values:
@@ -851,8 +830,7 @@ enums:
         description: The maximum terminal size capacity of the device. Usually measured in square metre
           (m2).
   PumpProperty:
-    description: The individuals owl:hasValue pins on Pump, and the range of the slot they are pinned
-      on.
+    description: The individuals owl:hasValue pins on Pump.
     see_also:
     - saref:Property
     permissible_values:
@@ -901,8 +879,7 @@ enums:
         description: Allowable range of volume of fluid being pumped against the resistance specified.
           Usually measured in kg/s.
   ShadingDeviceProperty:
-    description: The individuals owl:hasValue pins on ShadingDevice, and the range of the slot they are
-      pinned on.
+    description: The individuals owl:hasValue pins on ShadingDevice.
     see_also:
     - saref:Property
     permissible_values:
@@ -932,8 +909,7 @@ enums:
         description: Fraction of the visible light that passes the shading system at normal incidence.
           It is a value without unit.
   SpaceHeaterProperty:
-    description: The individuals owl:hasValue pins on SpaceHeater, and the range of the slot they are
-      pinned on.
+    description: The individuals owl:hasValue pins on SpaceHeater.
     see_also:
     - saref:Property
     permissible_values:
@@ -956,8 +932,7 @@ enums:
         title: thermal mass heat capacity
         description: Product of component mass and specific heat.
   TankProperty:
-    description: The individuals owl:hasValue pins on Tank, and the range of the slot they are pinned
-      on.
+    description: The individuals owl:hasValue pins on Tank.
     see_also:
     - saref:Property
     permissible_values:
@@ -1003,8 +978,7 @@ enums:
         description: SecondCurvatureRadius should be defined as the top or right side radius of curvature
           value. Usually measured in millimeters (mm).
   TransformerProperty:
-    description: The individuals owl:hasValue pins on Transformer, and the range of the slot they are
-      pinned on.
+    description: The individuals owl:hasValue pins on Transformer.
     see_also:
     - saref:Property
     permissible_values:
@@ -1066,8 +1040,7 @@ enums:
         description: The voltage that has been transformed and is running out of the transformer on the
           secondary side. Usually measured in Volts (V, W/A).
   TransportElementProperty:
-    description: The individuals owl:hasValue pins on TransportElement, and the range of the slot they
-      are pinned on.
+    description: The individuals owl:hasValue pins on TransportElement.
     see_also:
     - saref:Property
     permissible_values:
@@ -1077,8 +1050,7 @@ enums:
         description: Capacity of the transport element measured by weight. Usually measured in kilograms
           (kg) or grams (g).
   TubeBundleProperty:
-    description: The individuals owl:hasValue pins on TubeBundle, and the range of the slot they are pinned
-      on.
+    description: The individuals owl:hasValue pins on TubeBundle.
     see_also:
     - saref:Property
     permissible_values:
@@ -1133,8 +1105,7 @@ enums:
         description: Total volume of fluid in the tubes and their headers. Usually measured in cubic metre
           (m3).
   ValveProperty:
-    description: The individuals owl:hasValue pins on Valve, and the range of the slot they are pinned
-      on.
+    description: The individuals owl:hasValue pins on Valve.
     see_also:
     - saref:Property
     permissible_values:
@@ -1163,8 +1134,7 @@ enums:
         description: The normally expected maximum working pressure of the valve. Usually measured in
           Pascals (Pa, N/m2).
   VibrationIsolatorProperty:
-    description: The individuals owl:hasValue pins on VibrationIsolator, and the range of the slot they
-      are pinned on.
+    description: The individuals owl:hasValue pins on VibrationIsolator.
     see_also:
     - saref:Property
     permissible_values:
@@ -1842,7 +1812,6 @@ classes:
     slot_usage:
       has_property:
         required: true
-        range: AirToAirHeatRecoveryProperty
   Alarm:
     class_uri: s4bldg:Alarm
     title: Alarm
@@ -1878,7 +1847,6 @@ classes:
     slot_usage:
       has_property:
         required: true
-        range: AudioVisualApplianceProperty
   Boiler:
     class_uri: s4bldg:Boiler
     title: Boiler
@@ -1895,7 +1863,6 @@ classes:
     slot_usage:
       has_property:
         required: true
-        range: BoilerProperty
   Building:
     class_uri: s4bldg:Building
     title: Building
@@ -1971,7 +1938,6 @@ classes:
     slot_usage:
       has_property:
         required: true
-        range: ChillerProperty
   Coil:
     class_uri: s4bldg:Coil
     title: Coil
@@ -1994,7 +1960,6 @@ classes:
     slot_usage:
       has_property:
         required: true
-        range: CoilProperty
   CommunicationAppliance:
     class_uri: s4bldg:CommunicationAppliance
     title: Communication appliance
@@ -2024,7 +1989,6 @@ classes:
     slot_usage:
       has_property:
         required: true
-        range: CompressorProperty
   Condenser:
     class_uri: s4bldg:Condenser
     title: Condenser
@@ -2040,7 +2004,6 @@ classes:
     slot_usage:
       has_property:
         required: true
-        range: CondenserProperty
   Controller:
     class_uri: s4bldg:Controller
     title: Controller
@@ -2073,7 +2036,6 @@ classes:
     slot_usage:
       has_property:
         required: true
-        range: CooledBeamProperty
   CoolingTower:
     class_uri: s4bldg:CoolingTower
     title: Cooling tower
@@ -2089,7 +2051,6 @@ classes:
     slot_usage:
       has_property:
         required: true
-        range: CoolingTowerProperty
   Damper:
     class_uri: s4bldg:Damper
     title: Damper
@@ -2105,7 +2066,6 @@ classes:
     slot_usage:
       has_property:
         required: true
-        range: DamperProperty
   DistributionControlDevice:
     class_uri: s4bldg:DistributionControlDevice
     title: Distribution control device
@@ -2143,7 +2103,6 @@ classes:
     slot_usage:
       has_property:
         required: true
-        range: DuctSilencerProperty
   ElectricAppliance:
     class_uri: s4bldg:ElectricAppliance
     title: Electric appliance
@@ -2173,7 +2132,6 @@ classes:
     slot_usage:
       has_property:
         required: true
-        range: ElectricFlowStorageDeviceProperty
   ElectricGenerator:
     class_uri: s4bldg:ElectricGenerator
     title: Electric generator
@@ -2189,7 +2147,6 @@ classes:
     slot_usage:
       has_property:
         required: true
-        range: ElectricGeneratorProperty
   ElectricMotor:
     class_uri: s4bldg:ElectricMotor
     title: Electric motor
@@ -2205,7 +2162,6 @@ classes:
     slot_usage:
       has_property:
         required: true
-        range: ElectricMotorProperty
   ElectricTimeControl:
     class_uri: s4bldg:ElectricTimeControl
     title: Electric time control
@@ -2249,7 +2205,6 @@ classes:
     slot_usage:
       has_property:
         required: true
-        range: EvaporativeCoolerProperty
   Evaporator:
     class_uri: s4bldg:Evaporator
     title: Evaporator
@@ -2265,7 +2220,6 @@ classes:
     slot_usage:
       has_property:
         required: true
-        range: EvaporatorProperty
   Fan:
     class_uri: s4bldg:Fan
     title: Fan
@@ -2281,7 +2235,6 @@ classes:
     slot_usage:
       has_property:
         required: true
-        range: FanProperty
   Filter:
     class_uri: s4bldg:Filter
     title: Filter
@@ -2297,7 +2250,6 @@ classes:
     slot_usage:
       has_property:
         required: true
-        range: FilterProperty
   FireSuppressionTerminal:
     class_uri: s4bldg:FireSuppressionTerminal
     title: Fire suppression terminal
@@ -2415,7 +2367,6 @@ classes:
     slot_usage:
       has_property:
         required: true
-        range: HumidifierProperty
   Interceptor:
     class_uri: s4bldg:Interceptor
     title: Interceptor
@@ -2432,7 +2383,6 @@ classes:
     slot_usage:
       has_property:
         required: true
-        range: InterceptorProperty
   Lamp:
     class_uri: s4bldg:Lamp
     title: Lamp
@@ -2447,7 +2397,6 @@ classes:
     slot_usage:
       has_property:
         required: true
-        range: LampProperty
   MedicalDevice:
     class_uri: s4bldg:MedicalDevice
     title: Medical device
@@ -2525,7 +2474,6 @@ classes:
     slot_usage:
       has_property:
         required: true
-        range: ProtectiveDeviceTrippingUnitProperty
   Pump:
     class_uri: s4bldg:Pump
     title: Pump
@@ -2542,7 +2490,6 @@ classes:
     slot_usage:
       has_property:
         required: true
-        range: PumpProperty
   S4bldgActuator:
     class_uri: s4bldg:Actuator
     title: Actuator
@@ -2593,7 +2540,6 @@ classes:
     slot_usage:
       has_property:
         required: true
-        range: ShadingDeviceProperty
   SolarDevice:
     class_uri: s4bldg:SolarDevice
     title: Solar device
@@ -2624,9 +2570,9 @@ classes:
     slot_usage:
       has_property:
         required: true
-        range: SpaceHeaterProperty
   SpatialThing:
     class_uri: geo:SpatialThing
+    description: Not described in the source ontology. See http://www.opengis.net/ont/geosparql#SpatialThing.
   SwitchingDevice:
     class_uri: s4bldg:SwitchingDevice
     title: Switching device
@@ -2655,7 +2601,6 @@ classes:
     slot_usage:
       has_property:
         required: true
-        range: TankProperty
   Transformer:
     class_uri: s4bldg:Transformer
     title: Transformer
@@ -2677,7 +2622,6 @@ classes:
     slot_usage:
       has_property:
         required: true
-        range: TransformerProperty
   TransportElement:
     class_uri: s4bldg:TransportElement
     title: Transport element
@@ -2697,7 +2641,6 @@ classes:
         range: PositiveInteger
       has_property:
         required: true
-        range: TransportElementProperty
   TubeBundle:
     class_uri: s4bldg:TubeBundle
     title: Tube bundle
@@ -2713,7 +2656,6 @@ classes:
     slot_usage:
       has_property:
         required: true
-        range: TubeBundleProperty
   UnitaryControlElement:
     class_uri: s4bldg:UnitaryControlElement
     title: Unitary control element
@@ -2744,7 +2686,6 @@ classes:
     slot_usage:
       has_property:
         required: true
-        range: ValveProperty
   VibrationIsolator:
     class_uri: s4bldg:VibrationIsolator
     title: Vibration isolator
@@ -2760,4 +2701,3 @@ classes:
     slot_usage:
       has_property:
         required: true
-        range: VibrationIsolatorProperty
