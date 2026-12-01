@@ -321,6 +321,7 @@ slots:
   has_service:
     slot_uri: oneM2M:hasService
     title: has service
+    description: Not described in the source ontology. See http://www.owl-ontologies.com/oneM2M#hasService.
     range: Any
     multivalued: true
     source: https://git.onem2m.org/MAS/BaseOntology
@@ -770,20 +771,24 @@ classes:
   OneM2MDevice:
     class_uri: oneM2M:Device
     title: Device
+    description: Not described in the source ontology. See http://www.owl-ontologies.com/oneM2M#Device.
     source: https://git.onem2m.org/MAS/BaseOntology
   OneM2MService:
     class_uri: oneM2M:Service
     title: Service
+    description: Not described in the source ontology. See http://www.owl-ontologies.com/oneM2M#Service.
     source: https://git.onem2m.org/MAS/BaseOntology
     exact_mappings:
     - saref:Service
   OperationInput:
     class_uri: oneM2M:OperationInput
     title: Operation Input
+    description: Not described in the source ontology. See http://www.owl-ontologies.com/oneM2M#OperationInput.
     source: https://git.onem2m.org/MAS/BaseOntology
   OperationOutput:
     class_uri: oneM2M:OperationOutput
     title: Operation Output
+    description: Not described in the source ontology. See http://www.owl-ontologies.com/oneM2M#OperationOutput.
     source: https://git.onem2m.org/MAS/BaseOntology
   PowerLine:
     class_uri: s4grid:PowerLine

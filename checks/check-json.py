@@ -21,15 +21,23 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def build_with_bindings(schema):
+def bindings():
+    """The neverblink-linkml module, or None. 0.18 renamed it from linkml_scala to ohi_linkml."""
+    for name in ("ohi_linkml", "linkml_scala"):
+        try:
+            return __import__(name)
+        except ImportError:
+            continue
+    return None
+
+
+def build_with_bindings(schema, linkml_scala):
     """Validate `schema` strictly and return its JSON Schema, via the Python bindings.
 
     The example schemas import ../schema/saref-core, and the bindings resolve that against the
     filesystem. The linkml-scala GitHub Action cannot: it builds an import map from the files it
     is handed, and a path with a .. in it is not a key in that map.
     """
-    import linkml_scala
-
     try:
         loaded = linkml_scala.load_file(schema)
     except linkml_scala.LinkMlError as error:
@@ -63,14 +71,13 @@ def build_with_cli(schema, build):
 
 
 def build(schema, build_dir):
-    try:
-        import linkml_scala  # noqa: F401
-    except ImportError:
+    module = bindings()
+    if module is None:
         if not shutil.which("linkml-scala"):
             sys.exit("neither neverblink-linkml nor the linkml-scala CLI is available - "
                      "pip install neverblink-linkml")
         return build_with_cli(schema, build_dir)
-    return build_with_bindings(schema)
+    return build_with_bindings(schema, module)
 
 
 def describe(error):

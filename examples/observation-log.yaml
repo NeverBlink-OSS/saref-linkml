@@ -54,7 +54,8 @@ classes:
         maximum_cardinality: 1
       observes:
         # Already required by SAREF's own restriction on Observation, so only the range is set.
-        range: CatalogProperty
+        any_of:
+          - range: CatalogProperty
         maximum_cardinality: 1
       has_result:
         range: Reading
@@ -66,9 +67,11 @@ classes:
     description: The whole document - one batch of readings, and where they came from.
     attributes:
       catalog:
+        description: IRI of the device catalog the readings come from.
         range: uri
         multivalued: false
       observations:
+        description: The readings in this batch.
         range: LoggedObservation
         multivalued: true
         inlined_as_list: true

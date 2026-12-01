@@ -151,7 +151,10 @@ Most of ETSI's examples needed a small edit before they would validate, usually 
 ### Limitations
 
 - `owl:minCardinality 1` becomes `required: true`, and `owl:minCardinality 0` is skipped. An upper bound (max 1, cardinality 1) becomes `maximum_cardinality: 1` in `slot_usage`. Only a bound of exactly 1 is written today; larger ones are dropped and reported, though nothing in SAREF has one.
-- Two restrictions are read as closed, stricter than the axiom: `owl:someValuesFrom X` becomes `required: true` and `range: X`, and `owl:hasValue` becomes a closed enum. `owl:allValuesFrom` also becomes a range.
+- `owl:someValuesFrom X` is read as closed, stricter than the axiom: it becomes `required: true` and `range: X`. `owl:allValuesFrom X` becomes `range: X`.
+- `owl:hasValue` becomes `required: true`. The pinned individuals are listed in a per-class enum, but the slot's range is not narrowed to it, since the axiom only says the slot includes that value.
+- A class whose named individuals some slot ranges over becomes an enum. It stays a class when a parent class already gives that slot a class range (e.g. `s4watr:WaterMeterProperty`, used on `saref:hasProperty`), because LinkML cannot narrow a class range to an enum ([linkml/linkml#3957](https://github.com/linkml/linkml/issues/3957)). The individuals of such classes are not in the schema.
+- Named individuals that do not become enum values are not part of the generated files. To validate RDF data that points at them (e.g. `saref:hasProperty s4watr:FlowRate`) with the SHACL shapes, load the source ontology alongside your data, so their types and the class hierarchy are known.
 - By default all slots are `multivalued: true`, constraints restrict that per class basis. Exception: `owl:FunctionalProperty` sets `multivalued: false` on the slot itself, schema-wide.
 - When there are multiple restrictions on the same slot, the WIDEST is taken (e.g. `saref:represents`). The loser is dropped whole, not just the key that lost.
 - An `owl:DatatypeProperty` that declares `rdfs:range rdfs:Literal` becomes `Any` (`linkml:Any`).

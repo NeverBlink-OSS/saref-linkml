@@ -33,31 +33,6 @@ imports:
 - linkml:types
 - ./saref-core
 enums:
-  WaterFlowProperty:
-    enum_uri: s4watr:WaterFlowProperty
-    title: Water flow property
-    description: Class to group those properties related to water flow.
-    comments:
-    - OWL leaves this class open.
-    mixins:
-    - Property
-    permissible_values:
-      FLOW_PRESSURE:
-        meaning: s4watr:FlowPressure
-        title: Flow pressure
-        description: Property indicating the pressure of a water flow.
-      FLOW_RATE:
-        meaning: s4watr:FlowRate
-        title: Flow rate
-        description: Property indicating the rate of a water flow.
-      FLOW_TEMPERATURE:
-        meaning: s4watr:FlowTemperature
-        title: Flow temperature
-        description: Property indicating the temperature of a water flow.
-      FLOW_VOLUME:
-        meaning: s4watr:FlowVolume
-        title: Flow volume
-        description: Property indicating the volume of a water flow.
   WaterKind:
     enum_uri: s4watr:WaterKind
     title: Water kind
@@ -85,35 +60,6 @@ enums:
         title: Waste water
         description: Wastewater is water that has been used in the home, in a business, or as part of
           an industrial process.
-  WaterMeterProperty:
-    enum_uri: s4watr:WaterMeterProperty
-    title: Water meter property
-    description: Class to group those properties related to water meters.
-    comments:
-    - OWL leaves this class open.
-    mixins:
-    - Property
-    permissible_values:
-      BATTERY_LAST_CHANGE:
-        meaning: s4watr:BatteryLastChange
-        title: Battery last change
-        description: The time in which the battery was last changed.
-      BATTERY_OPERATING_TIME:
-        meaning: s4watr:BatteryOperatingTime
-        title: Battery operating time
-        description: The time for which the battery has been operating since the last charge.
-      BATTERY_REMAINING_TIME:
-        meaning: s4watr:BatteryRemainingTime
-        title: Battery remaining time
-        description: The time until the battery is discharged.
-      METER_ON_TIME:
-        meaning: s4watr:MeterOnTime
-        title: Meter on time
-        description: The duration of the meter power up.
-      METER_OPERATING_TIME:
-        meaning: s4watr:MeterOperatingTime
-        title: Meter operating time
-        description: The time for which the meter has been operating.
   WaterUse:
     enum_uri: s4watr:WaterUse
     title: Water use
@@ -222,6 +168,7 @@ slots:
   has_geometry:
     slot_uri: geo:hasGeometry
     title: hasGeometry
+    description: Not described in the source ontology. See http://www.opengis.net/ont/geosparql#hasGeometry.
     range: Any
     multivalued: true
     source: http://www.opengis.net/ont/geosparql#
@@ -272,12 +219,14 @@ slots:
   sf_contains:
     slot_uri: geo:sfContains
     title: sfContains
+    description: Not described in the source ontology. See http://www.opengis.net/ont/geosparql#sfContains.
     range: Any
     multivalued: true
     source: http://www.opengis.net/ont/geosparql#
   sf_within:
     slot_uri: geo:sfWithin
     title: sfWithin
+    description: Not described in the source ontology. See http://www.opengis.net/ont/geosparql#sfWithin.
     range: Any
     multivalued: true
     source: http://www.opengis.net/ont/geosparql#
@@ -325,6 +274,7 @@ classes:
     - for_volume_consumption
   DayOfWeek:
     class_uri: time:DayOfWeek
+    description: Not described in the source ontology. See http://www.w3.org/2006/time#DayOfWeek.
     source: http://www.w3.org/2006/time#
   DistributionSystem:
     class_uri: s4watr:DistributionSystem
@@ -398,6 +348,7 @@ classes:
     - TransportAsset
   Interval:
     class_uri: time:Interval
+    description: Not described in the source ontology. See http://www.w3.org/2006/time#Interval.
     source: http://www.w3.org/2006/time#
   Lagoon:
     class_uri: s4watr:Lagoon
@@ -460,12 +411,14 @@ classes:
   Point:
     class_uri: sf:Point
     title: Point
+    description: Not described in the source ontology. See http://www.opengis.net/ont/sf#Point.
     mixins:
     - Geometry
     source: http://www.opengis.net/ont/sf#
   Polygon:
     class_uri: sf:Polygon
     title: Polygon
+    description: Not described in the source ontology. See http://www.opengis.net/ont/sf#Polygon.
     mixins:
     - Geometry
     source: http://www.opengis.net/ont/sf#
@@ -511,6 +464,7 @@ classes:
   SpatialObject:
     class_uri: geo:SpatialObject
     title: Spatial object
+    description: Not described in the source ontology. See http://www.opengis.net/ont/geosparql#SpatialObject.
     source: http://www.opengis.net/ont/geosparql#
   StorageAsset:
     class_uri: s4watr:StorageAsset
@@ -546,6 +500,7 @@ classes:
     - has_start_timestamp
   TemporalDuration:
     class_uri: time:TemporalDuration
+    description: Not described in the source ontology. See http://www.w3.org/2006/time#TemporalDuration.
     source: http://www.w3.org/2006/time#
   ThresholdBasedTariff:
     class_uri: s4watr:ThresholdBasedTariff
@@ -620,6 +575,12 @@ classes:
     mixins:
     - Device
     - WaterAsset
+  WaterFlowProperty:
+    class_uri: s4watr:WaterFlowProperty
+    title: Water flow property
+    description: Class to group those properties related to water flow.
+    mixins:
+    - Property
   WaterInfrastructure:
     class_uri: s4watr:WaterInfrastructure
     title: Water infrastructure
@@ -665,6 +626,12 @@ classes:
       observes:
         required: true
         range: WaterFlowProperty
+  WaterMeterProperty:
+    class_uri: s4watr:WaterMeterProperty
+    title: Water meter property
+    description: Class to group those properties related to water meters.
+    mixins:
+    - Property
   WaterProperty:
     class_uri: s4watr:WaterProperty
     title: Water property

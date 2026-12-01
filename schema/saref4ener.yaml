@@ -1240,6 +1240,7 @@ slots:
     multivalued: true
   has_price:
     slot_uri: saref:hasPrice
+    description: Not described in the source ontology. See https://saref.etsi.org/core/hasPrice.
     range: Any
     multivalued: true
   has_quantile:
@@ -1836,6 +1837,7 @@ classes:
     - Actuator
   Agent:
     class_uri: foaf:Agent
+    description: Not described in the source ontology. See http://xmlns.com/foaf/0.1/Agent.
   AllowedLimitRange:
     class_uri: s4ener:AllowedLimitRange
     title: Allowed limit range
@@ -1931,6 +1933,7 @@ classes:
     - is_actuated_by
   DurationDescription:
     class_uri: time:DurationDescription
+    description: Not described in the source ontology. See http://www.w3.org/2006/time#DurationDescription.
   EndInterruptionInstruction:
     class_uri: s4ener:EndInterruptionInstruction
     title: End Interruption Instruction
@@ -2156,6 +2159,7 @@ classes:
     - has_interruption_start_time
   Interval:
     class_uri: time:Interval
+    description: Not described in the source ontology. See http://www.w3.org/2006/time#Interval.
   LeakageBehaviour:
     class_uri: s4ener:LeakageBehaviour
     title: Leakage behaviour

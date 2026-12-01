@@ -75,7 +75,8 @@ classes:
       # fall back to a plain string. Everything else a sensor has - hasManufacturer, hasModel,
       # hasProfile, offers - is inherited and needs no mention here.
       observes:
-        range: CatalogProperty
+        any_of:
+          - range: CatalogProperty
 
   DeviceCatalog:
     tree_root: true
@@ -84,14 +85,17 @@ classes:
       refer to each other by id, so a sensor's observes holds the IRI of a property listed here.
     attributes:
       sensors:
+        description: The sensors in the catalog.
         range: CatalogSensor
         multivalued: true
         inlined_as_list: true
       properties:
+        description: The properties the sensors observe.
         range: CatalogProperty
         multivalued: true
         inlined_as_list: true
       units:
+        description: The units of measure the readings use.
         range: CatalogUnit
         multivalued: true
         inlined_as_list: true

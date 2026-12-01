@@ -105,7 +105,7 @@ vacuous_restrictions:
   owl:minQualifiedCardinality:  [0]
 
 has_value:
-  slot_usage:  {required: true, range: <Enum>} # this is stricter than the axiom, follows restrictions' "closing" logic (see above)
+  slot_usage:  {required: true} # hasValue means "includes this value", so the slot is required but its range is not narrowed
   enum_name:   '<Class><Property>' # property's local name w/o prefix
   strip_prefix:  has # this is the prefix that is being stripped
 
@@ -128,6 +128,8 @@ documentation:
     skos:example:      {slot: examples, wrap: value}
     rdfs:seeAlso:      see_also
     dcterms:source:    see_also   # on a term
+  # Used when the source has no rdfs:comment for a class or slot. <IRI> is replaced by the term's IRI.
+  fallback_description: Not described in the source ontology. See <IRI>.
 
 
 # Anything not mapped here falls back to `defaults.range`.
@@ -185,16 +187,16 @@ schema:
         class_uri: linkml:Any
         description: A value the ontology places no constraint on.
     types:
-      Duration:            {uri: xsd:duration,           typeof: string}
-      DateTimeStamp:       {uri: xsd:dateTimeStamp,      typeof: datetime}
-      GDay:                {uri: xsd:gDay,               typeof: string}
-      Int:                 {uri: xsd:int,                typeof: integer}
-      Long:                {uri: xsd:long,               typeof: integer}
-      UnsignedInt:         {uri: xsd:unsignedInt,        typeof: integer}
-      UnsignedLong:        {uri: xsd:unsignedLong,       typeof: integer}
-      UnsignedShort:       {uri: xsd:unsignedShort,      typeof: integer}
-      NonNegativeInteger:  {uri: xsd:nonNegativeInteger, typeof: integer}
-      PositiveInteger:     {uri: xsd:positiveInteger,    typeof: integer}
+      Duration:            {uri: xsd:duration,           typeof: string,   description: "An xsd:duration, such as P1DT2H."}
+      DateTimeStamp:       {uri: xsd:dateTimeStamp,      typeof: datetime, description: "An xsd:dateTimeStamp, a date and time with a required time zone."}
+      GDay:                {uri: xsd:gDay,               typeof: string,   description: "An xsd:gDay, a day of the month such as ---05."}
+      Int:                 {uri: xsd:int,                typeof: integer,  description: "An xsd:int (32-bit integer)."}
+      Long:                {uri: xsd:long,               typeof: integer,  description: "An xsd:long (64-bit integer)."}
+      UnsignedInt:         {uri: xsd:unsignedInt,        typeof: integer,  description: "An xsd:unsignedInt (32-bit integer, zero or more)."}
+      UnsignedLong:        {uri: xsd:unsignedLong,       typeof: integer,  description: "An xsd:unsignedLong (64-bit integer, zero or more)."}
+      UnsignedShort:       {uri: xsd:unsignedShort,      typeof: integer,  description: "An xsd:unsignedShort (16-bit integer, zero or more)."}
+      NonNegativeInteger:  {uri: xsd:nonNegativeInteger, typeof: integer,  description: "An xsd:nonNegativeInteger (zero or more)."}
+      PositiveInteger:     {uri: xsd:positiveInteger,    typeof: integer,  description: "An xsd:positiveInteger (one or more)."}
 
 report_ignored:
   owl:propertyChainAxiom:  Omitted, LinkML does not support property chains.

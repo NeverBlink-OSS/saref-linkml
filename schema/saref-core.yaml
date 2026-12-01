@@ -232,33 +232,43 @@ types:
   Duration:
     uri: xsd:duration
     typeof: string
+    description: An xsd:duration, such as P1DT2H.
   DateTimeStamp:
     uri: xsd:dateTimeStamp
     typeof: datetime
+    description: An xsd:dateTimeStamp, a date and time with a required time zone.
   GDay:
     uri: xsd:gDay
     typeof: string
+    description: An xsd:gDay, a day of the month such as ---05.
   Int:
     uri: xsd:int
     typeof: integer
+    description: An xsd:int (32-bit integer).
   Long:
     uri: xsd:long
     typeof: integer
+    description: An xsd:long (64-bit integer).
   UnsignedInt:
     uri: xsd:unsignedInt
     typeof: integer
+    description: An xsd:unsignedInt (32-bit integer, zero or more).
   UnsignedLong:
     uri: xsd:unsignedLong
     typeof: integer
+    description: An xsd:unsignedLong (64-bit integer, zero or more).
   UnsignedShort:
     uri: xsd:unsignedShort
     typeof: integer
+    description: An xsd:unsignedShort (16-bit integer, zero or more).
   NonNegativeInteger:
     uri: xsd:nonNegativeInteger
     typeof: integer
+    description: An xsd:nonNegativeInteger (zero or more).
   PositiveInteger:
     uri: xsd:positiveInteger
     typeof: integer
+    description: An xsd:positiveInteger (one or more).
 slots:
   accomplishes:
     slot_uri: saref:accomplishes
@@ -269,6 +279,7 @@ slots:
     inverse: is_accomplished_by
   broader:
     slot_uri: skos:broader
+    description: Not described in the source ontology. See http://www.w3.org/2004/02/skos/core#broader.
     range: Any
     multivalued: true
     inverse: narrower
@@ -853,6 +864,7 @@ slots:
     inverse: made_by
   narrower:
     slot_uri: skos:narrower
+    description: Not described in the source ontology. See http://www.w3.org/2004/02/skos/core#narrower.
     range: Any
     multivalued: true
     inverse: broader
@@ -1605,6 +1617,7 @@ classes:
     - is_value_of_state
   System:
     class_uri: s4syst:System
+    description: Not described in the source ontology. See https://saref.etsi.org/saref4syst/System.
   Task:
     class_uri: saref:Task
     title: Task
@@ -1624,8 +1637,10 @@ classes:
         range: Task
   TemporalEntity:
     class_uri: time:TemporalEntity
+    description: Not described in the source ontology. See http://www.w3.org/2006/time#TemporalEntity.
   TemporalPosition:
     class_uri: time:TemporalPosition
+    description: Not described in the source ontology. See http://www.w3.org/2006/time#TemporalPosition.
   UnitOfMeasure:
     class_uri: saref:UnitOfMeasure
     title: Unit of measure
